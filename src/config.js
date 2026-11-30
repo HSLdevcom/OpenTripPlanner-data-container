@@ -1,6 +1,11 @@
 const assert = require('assert');
 const path = require('path');
-const { applyExtraSrc, buildIdMap } = require('./utils/configUtils.js');
+const {
+  applyExtraSrc,
+  buildIdMap,
+  selectExtraSrc,
+  validateExtraSrcTypes,
+} = require('./utils/configUtils.js');
 const {
   validateConfigSources,
 } = require('./utils/configSourceValidationUtils.js');
@@ -24,13 +29,24 @@ const router = require(
   path.join(configsDir, process.env.ROUTER_NAME, 'config'),
 );
 
-// EXTRA_SRC format should be {"FOLI": {"url": "https://data.foli.fi/gtfs/gtfs.zip",  "fit": false, "rules": ["waltti/gtfs-rules/waltti.rule"]}}
+// EXTRA_SRC format should be {"FOLI": {"type": "gtfs", "url": "https://data.foli.fi/gtfs/gtfs.zip",  "fit": false, "rules": ["waltti/gtfs-rules/waltti.rule"]}}
 // but you can only define, for example, new url and the other key value pairs will remain the same as they are defined in this file.
-// It is also possible to add completely new gtfs entry by defining object with unused id or to remove one by defining "remove": true
+// Every entry needs "type" ("gtfs" or "netex"): it selects the router config list (gtfs or netex) that the entry is applied to.
+// It is also possible to add a completely new entry by defining object with unused id or to remove one by defining "remove": true
 const extraSrc =
   process.env.EXTRA_SRC !== undefined ? JSON.parse(process.env.EXTRA_SRC) : {};
+const extraSrcTypeErrors = validateExtraSrcTypes(extraSrc);
+assert(
+  extraSrcTypeErrors.length === 0,
+  `Invalid EXTRA_SRC:\n${extraSrcTypeErrors.join('\n')}`,
+);
 // override, remove, or add gtfs entries defined in extraSrc
-router.gtfs = applyExtraSrc(router.gtfs, extraSrc);
+router.gtfs = applyExtraSrc(router.gtfs, selectExtraSrc('gtfs', extraSrc));
+// the netex list is created only when the router config has one or extraSrc adds an entry
+const netexExtraSrc = selectExtraSrc('netex', extraSrc);
+if (router.netex || Object.keys(netexExtraSrc).length > 0) {
+  router.netex = applyExtraSrc(router.netex || [], netexExtraSrc);
+}
 
 // Validate the config after EXTRA_SRC overrides so runtime overrides are caught too.
 const configSourceErrors = validateConfigSources(
