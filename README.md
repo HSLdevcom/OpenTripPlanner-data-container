@@ -42,9 +42,11 @@ It is possible to change the behaviour of the data builder by defining environme
 - (Optional) `SLACK_CHANNEL_ID` defines to which slack channel the messages are sent to
 - (Optional) `SLACK_ACCESS_TOKEN` bearer token for slack messaging
 - (Optional) `SLACK_POST_SECTION_TIMINGS` if set (to any non-empty value), posts the build section timings summary as a thread reply in Slack
-- (Optional, default {}) `EXTRA_SRC` defines gtfs entries (the router config's `gtfs` list) that should be overridden or completely new entries that should be added with unique id. Example format:
-  - `{"FOLI": {"url": "https://data.foli.fi/gtfs/gtfs.zip",  "fit": false, "rules": ["waltti/gtfs-rules/waltti.rule"]}}`
-  - You can remove an entry by including `"remove": true`, `{"FOLI": {"remove": true}}`
+- (Optional, default {}) `EXTRA_SRC` defines entries of the router config's `gtfs` or `netex` list that should be overridden or completely new entries that should be added with unique id. Every entry must have `"type"`, either `"gtfs"` or `"netex"`, which selects the list. Example format:
+  - `{"FOLI": {"type": "gtfs", "url": "https://data.foli.fi/gtfs/gtfs.zip",  "fit": false, "rules": ["waltti/gtfs-rules/waltti.rule"]}}`
+  - NeTEx entry: `{"MYFEED": {"type": "netex", "url": "https://example.com/netex.zip"}}`
+  - You can remove an entry by including `"remove": true`, `{"FOLI": {"type": "gtfs", "remove": true}}`
+  - An entry without `"type"` (or with another value) fails the build.
 - (Optional, default {}) `EXTRA_UPDATERS` defines router-config.json updater values that should be overridden or completely new updater that should be added with unique id. Example format:
   - `{"turku-alerts": {"type": "real-time-alerts", "frequencySec": 30, "url": "https://foli-beta.nanona.fi/gtfs-rt/reittiopas", "feedId": "FOLI", "fuzzyTripMatching": true}}`
   - You can remove a src by including `"remove": true`, `{"turku-alerts": {"remove": true}}`
