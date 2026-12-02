@@ -3,7 +3,7 @@ module.exports = {
   gtfs: [
     {
       id: 'MATKA',
-      url: 'https://mobility.mobility-database-test.fintraffic.fi/static/digitransit_test.zip',
+      url: 'https://mobility.mobility-database.fintraffic.fi/static/finland_gtfs.zip',
       fit: true,
     },
     {
