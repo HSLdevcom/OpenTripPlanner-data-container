@@ -11,6 +11,7 @@
     "AsyncGraphQLFetchers": false,
     "Emission": true,
     "DebugRasterTiles": true,
-    "TaxiRouting": true
+    "TaxiRouting": true,
+    "TransferAnalyzer": true
   }
 }
