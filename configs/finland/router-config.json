@@ -72,35 +72,7 @@
     "pagingSearchWindowAdjustments": ["8h", "4h", "4h", "4h", "4h"],
     "dynamicSearchWindow": {
       "minWindow": "3h"
-    },
-    "transferCacheRequests": [
-      {
-        "modes": "WALK"
-      },
-      {
-        "modes": "WALK",
-        "wheelchairAccessibility": {
-          "enabled": true
-        }
-      },
-      {
-        "modes": "WALK",
-        "walk": {
-          "speed": 1.67
-        }
-      },
-      {
-        "modes": "BICYCLE",
-        "bicycle": {
-          "rental": {
-            "useAvailabilityInformation": true
-          }
-        }
-      },
-      {
-        "modes": "CAR"
-      }
-    ]
+    }
   },
   "vectorTiles": {
     "attribution": "Digitransit data is licensed under <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>.",

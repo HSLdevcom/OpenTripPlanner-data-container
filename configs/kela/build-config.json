@@ -2,26 +2,55 @@
   "dataImportReport": true,
   "areaVisibility": true,
   "staticParkAndRide": false,
-  "maxTransferDuration": "1h",
   "maxStopToShapeSnapDistance": 300,
   "transitServiceStart": "-P2W",
   "transitServiceEnd": "P12W",
   "transitModelTimeZone": "Europe/Helsinki",
   "fares": "hsl",
-  "transferRequests": [
-    { "modes": "WALK" },
-    {
-      "modes": "WALK",
-      "wheelchairAccessibility": {
-        "enabled": true
+  "transfers": {
+    "walk": {
+      "maxDuration": "1h",
+      "stairsReluctance": 1.2,
+      "stairsTimeFactor": 2,
+      "escalator": {
+        "speed": 0.65
+      },
+      "warmup": [
+        {
+          "id": "walk-default",
+          "userPreferences": {
+            "speed": 1.2,
+            "reluctance": 1.8
+          }
+        },
+        {
+          "id": "walk-fast",
+          "userPreferences": {
+            "speed": 1.67,
+            "reluctance": 1.8
+          }
+        }
+      ]
+    },
+    "wheelchair": {
+      "maxDuration": "1h",
+      "maxSlope": 0.125,
+      "stop": {
+        "onlyConsiderAccessible": false,
+        "unknownCost": 0,
+        "inaccessibleCost": 100000
       }
     },
-    { "modes": "CAR" }
-  ],
-  "transferParametersForMode": {
-    "CAR": {
-      "disableDefaultTransfers": true,
-      "carsAllowedStopMaxTransferDuration": "2h"
+    "car": {
+      "maxDuration": "2h",
+      "warmup": [
+        {
+          "id": "car-default",
+          "userPreferences": {
+            "reluctance": 10.0
+          }
+        }
+      ]
     }
   },
   "boardingLocationTags": ["ref", "ref:findt", "ref:findr"],

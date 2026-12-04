@@ -56,32 +56,7 @@
     "dynamicSearchWindow": {
       "minWindow": "2h"
     },
-    "maxNumberOfTransfers": 12,
-    "transferCacheRequests": [
-      {
-        "modes": "WALK"
-      },
-      {
-        "modes": "WALK",
-        "wheelchairAccessibility": {
-          "enabled": true
-        }
-      },
-      {
-        "modes": "WALK",
-        "walk": {
-          "speed": 1.67
-        }
-      },
-      {
-        "modes": "BICYCLE",
-        "bicycle": {
-          "rental": {
-            "useAvailabilityInformation": true
-          }
-        }
-      }
-    ]
+    "maxNumberOfTransfers": 12
   },
   "vectorTiles": {
     "attribution": "Digitransit data is licensed under <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>.",
