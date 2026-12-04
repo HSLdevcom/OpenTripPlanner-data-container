@@ -5,23 +5,73 @@
   "includeInclinedEdgeLevelInfo": true,
   "subwayAccessTime": 0,
   "maxAreaNodes": 1000,
-  "maxTransferDuration": "26m",
   "multiThreadElevationCalculations": true,
   "transitServiceStart": "-P2W",
   "transitServiceEnd": "P12W",
   "transitModelTimeZone": "Europe/Helsinki",
   "fares": "hsl",
-  "transferRequests": [
-    { "modes": "WALK" },
-    {
-      "modes": "WALK",
-      "wheelchairAccessibility": {
-        "enabled": true,
-        "maxSlope": 0.125
+  "transfers": {
+    "walk": {
+      "maxDuration": "26m",
+      "stairsReluctance": 1.2,
+      "stairsTimeFactor": 2,
+      "escalator": {
+        "speed": 0.65
+      },
+      "warmup": [
+        {
+          "id": "walk-default",
+          "userPreferences": {
+            "speed": 1.28,
+            "reluctance": 1.8
+          }
+        },
+        {
+          "id": "walk-fast",
+          "userPreferences": {
+            "speed": 1.67,
+            "reluctance": 1.8
+          }
+        }
+      ]
+    },
+    "wheelchair": {
+      "maxDuration": "26m",
+      "maxSlope": 0.125,
+      "stop": {
+        "onlyConsiderAccessible": false,
+        "unknownCost": 0,
+        "inaccessibleCost": 100000
       }
     },
-    { "modes": "BICYCLE" }
-  ],
+    "bicycle": {
+      "maxDurationAllowAllModes": "26m",
+      "warmup": [
+        {
+          "id": "bicycle-default",
+          "userPreferences": {
+            "speed": 5.55,
+            "reluctance": 1.7
+          }
+        }
+      ]
+    },
+    "flex": {
+      "maxDuration": "26m",
+      "requests": [
+        {
+          "modes": "WALK"
+        },
+        {
+          "modes": "WALK",
+          "wheelchairAccessibility": {
+            "enabled": true,
+            "maxSlope": 0.125
+          }
+        }
+      ]
+    }
+  },
   "gtfsDefaults": {
     "stationTransferPreference": "recommended"
   },
