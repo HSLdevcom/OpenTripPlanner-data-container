@@ -22,24 +22,8 @@
             "speed": 1.2,
             "reluctance": 1.8
           }
-        },
-        {
-          "id": "walk-fast",
-          "userPreferences": {
-            "speed": 1.67,
-            "reluctance": 1.8
-          }
         }
       ]
-    },
-    "wheelchair": {
-      "maxDuration": "1h",
-      "maxSlope": 0.125,
-      "stop": {
-        "onlyConsiderAccessible": false,
-        "unknownCost": 0,
-        "inaccessibleCost": 100000
-      }
     },
     "car": {
       "maxDuration": "2h",
