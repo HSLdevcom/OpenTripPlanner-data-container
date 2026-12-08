@@ -56,17 +56,6 @@
           }
         }
       ]
-    },
-    "car": {
-      "maxDuration": "2h",
-      "warmup": [
-        {
-          "id": "car-default",
-          "userPreferences": {
-            "reluctance": 10.0
-          }
-        }
-      ]
     }
   },
   "boardingLocationTags": ["ref", "ref:findt", "ref:findr"],
