@@ -9,6 +9,7 @@
     "FloatingBike": false,
     "ActuatorAPI": true,
     "AsyncGraphQLFetchers": false,
-    "DebugRasterTiles": true
+    "DebugRasterTiles": true,
+    "TransferAnalyzer": true
   }
 }
